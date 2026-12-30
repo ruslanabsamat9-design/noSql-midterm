@@ -1,0 +1,23 @@
+﻿@startuml
+actor Administrator
+participant "Node.js Application" as Node
+participant "MongoDB Database" as DB
+
+Administrator -> Node: Add new book
+Node -> DB: insertOne(newBook)
+DB -> DB: Validate document using JSON Schema
+
+alt Document is valid
+    DB --> Node: Inserted ID
+    Node --> Administrator: Book added successfully
+else Document is invalid
+    DB --> Node: Validation error
+    Node --> Administrator: Display error
+end
+
+Administrator -> Node: View latest books
+Node -> DB: find().sort().limit(5)
+DB --> Node: Return book documents
+Node --> Administrator: Display latest five books
+
+@enduml
